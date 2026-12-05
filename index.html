@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="MERN-Stack-Development-Company.webp" type="image/x-icon">
-    <title>MERN · Index · Soft Circuit (Light)</title>
+    <title>MERN · Circuit · Dark</title>
     <style>
         /* ----------------------------------------------
-           SOFT CIRCUIT — UNIQUE LIGHT THEME
+           CIRCUIT DARK — completely different UI
+           inspired by neon circuit boards & deep space
         ---------------------------------------------- */
         * {
             margin: 0;
@@ -17,342 +16,342 @@
         }
 
         body {
-            background: #f7f9fc;
-            background-image:
-                linear-gradient(rgba(120, 140, 200, 0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(120, 140, 200, 0.06) 1px, transparent 1px),
-                radial-gradient(circle at 20% 10%, #ffffff 0%, #eef2f9 60%, #e6ecf5 100%);
-            background-size: 40px 40px, 40px 40px, 100% 100%;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             min-height: 100vh;
+            background: #0b0f17;
+            background-image:
+                radial-gradient(circle at 25% 10%, rgba(0, 255, 200, 0.05) 0%, transparent 35%),
+                radial-gradient(circle at 80% 90%, rgba(170, 0, 255, 0.08) 0%, transparent 40%),
+                repeating-linear-gradient(45deg, rgba(0, 255, 200, 0.02) 0px, rgba(0, 255, 200, 0.02) 2px, transparent 2px, transparent 8px);
+            font-family: 'Inter', 'SF Mono', 'Fira Code', monospace;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start;
-            padding: 2.5rem 1.5rem 4rem;
-            line-height: 1.5;
-            color: #2b3445;
+            padding: 2rem 1.5rem 4rem;
+            color: #cbd5e1;
         }
 
-        /* subtle animated accent line */
+        /* animated starfield / particle overlay */
         body::before {
             content: '';
             position: fixed;
-            top: 0; left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #5b8def, #9b6dff, #ff7a9e, #5b8def, transparent);
-            animation: scanline 9s linear infinite;
-            opacity: 0.5;
-            z-index: 1;
+            inset: 0;
+            background-image:
+                radial-gradient(1px 1px at 20% 30%, #9ff0ff 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 70% 60%, #c084fc 0%, transparent 100%),
+                radial-gradient(1px 1px at 10% 80%, #86efac 0%, transparent 100%),
+                radial-gradient(2px 2px at 90% 15%, #ffb3d9 0%, transparent 100%),
+                radial-gradient(1px 1px at 45% 45%, #f0f9ff 0%, transparent 100%),
+                radial-gradient(1.2px 1.2px at 60% 85%, #a5b4fc 0%, transparent 100%);
+            background-size: 200px 200px, 300px 300px, 250px 250px, 400px 400px, 180px 180px, 350px 350px;
+            opacity: 0.4;
             pointer-events: none;
+            z-index: 0;
         }
 
-        @keyframes scanline {
-            0% { top: 0; }
-            100% { top: 100%; }
+        /* scanline glow (different from original) */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0, 255, 200, 0.01) 0px, rgba(0, 255, 200, 0.01) 1px, transparent 1px, transparent 4px);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.3;
         }
 
-        /* wrapper */
         .page-wrap {
+            max-width: 1300px;
+            width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 3rem;
-            width: 100%;
-            max-width: 1060px;
-            align-items: center;
+            gap: 2.5rem;
             position: relative;
-            z-index: 2;
+            z-index: 10;
         }
 
-        /* ===== PANEL BASE — light glass ===== */
+        /* ==== PANEL — now dark, sharp, circuit border ==== */
         .panel {
-            width: 100%;
-            border-radius: 2rem;
-            padding: 2.75rem 2.25rem;
-            position: relative;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(120, 140, 200, 0.18);
+            background: rgba(10, 18, 28, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 255, 200, 0.25);
+            border-radius: 0;
+            padding: 2.5rem 2rem;
             box-shadow:
-                0 0 0 1px rgba(255, 255, 255, 0.6),
-                0 20px 40px -18px rgba(60, 80, 140, 0.18),
-                0 8px 20px -8px rgba(60, 80, 140, 0.08),
-                inset 0 1px 0 rgba(255, 255, 255, 0.9);
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        /* corner brackets — soft tech feel */
-        .panel::before,
-        .panel::after {
-            content: '';
-            position: absolute;
-            width: 26px;
-            height: 26px;
-            border-color: #5b8def;
-            border-style: solid;
-            opacity: 0.55;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .panel::before {
-            top: 14px;
-            left: 14px;
-            border-width: 2px 0 0 2px;
-            border-radius: 8px 0 0 0;
-        }
-
-        .panel::after {
-            bottom: 14px;
-            right: 14px;
-            border-width: 0 2px 2px 0;
-            border-radius: 0 0 8px 0;
+                0 0 0 1px rgba(0, 255, 200, 0.1),
+                0 20px 40px -15px rgba(0, 0, 0, 0.8),
+                inset 0 0 30px rgba(0, 255, 200, 0.03);
+            position: relative;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            clip-path: polygon(
+                0% 12px, 12px 0%, 
+                calc(100% - 12px) 0%, 100% 12px, 
+                100% calc(100% - 12px), calc(100% - 12px) 100%, 
+                12px 100%, 0% calc(100% - 12px)
+            );
         }
 
         .panel:hover {
-            border-color: rgba(91, 141, 239, 0.35);
+            border-color: rgba(0, 255, 200, 0.6);
             box-shadow:
-                0 0 0 1px rgba(255, 255, 255, 0.7),
-                0 26px 50px -18px rgba(60, 80, 140, 0.22),
-                0 0 30px -6px rgba(91, 141, 239, 0.12),
-                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+                0 0 0 1px rgba(0, 255, 200, 0.2),
+                0 0 30px -5px rgba(0, 255, 200, 0.3),
+                0 25px 45px -20px #000000,
+                inset 0 0 40px rgba(0, 255, 200, 0.05);
         }
 
-        .panel:hover::before,
-        .panel:hover::after {
-            opacity: 0.9;
+        /* circuit traces */
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            border-top: 2px solid #00ffc8;
+            border-left: 2px solid #00ffc8;
+            opacity: 0.6;
+            pointer-events: none;
         }
 
-        /* JS panel accent */
-        .js-panel {
-            border-color: rgba(155, 109, 255, 0.22);
+        .panel::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-bottom: 2px solid #00ffc8;
+            border-right: 2px solid #00ffc8;
+            opacity: 0.6;
+            pointer-events: none;
         }
 
-        .js-panel::before,
-        .js-panel::after {
-            border-color: #9b6dff;
-        }
-
-        .js-panel:hover {
-            border-color: rgba(155, 109, 255, 0.45);
+        /* ==== REACT PANEL — distinct purple / magenta identity ==== */
+        .react-panel {
+            border-color: rgba(192, 132, 252, 0.35);
             box-shadow:
-                0 0 0 1px rgba(255, 255, 255, 0.7),
-                0 26px 50px -18px rgba(80, 60, 140, 0.2),
-                0 0 30px -6px rgba(155, 109, 255, 0.15),
-                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+                0 0 0 1px rgba(192, 132, 252, 0.1),
+                0 20px 40px -15px rgba(0, 0, 0, 0.9),
+                inset 0 0 30px rgba(192, 132, 252, 0.03);
         }
 
-        /* header */
+        .react-panel::before,
+        .react-panel::after {
+            border-color: #c084fc;
+        }
+
+        .react-panel:hover {
+            border-color: rgba(192, 132, 252, 0.8);
+            box-shadow:
+                0 0 0 1px rgba(192, 132, 252, 0.25),
+                0 0 35px -5px rgba(192, 132, 252, 0.4),
+                0 25px 45px -20px #000000,
+                inset 0 0 45px rgba(192, 132, 252, 0.06);
+        }
+
+        /* ==== HEADER ==== */
         .header {
-            text-align: center;
-            margin-bottom: 2.5rem;
+            text-align: left;
+            margin-bottom: 2.2rem;
             position: relative;
+            padding-left: 1rem;
+            border-left: 4px solid #00ffc8;
+        }
+
+        .react-panel .header {
+            border-left-color: #c084fc;
         }
 
         .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(91, 141, 239, 0.08);
-            color: #3d6bd6;
-            font-size: 0.7rem;
+            display: inline-block;
+            background: rgba(0, 255, 200, 0.1);
+            color: #00ffc8;
+            font-size: 0.65rem;
             font-weight: 700;
-            letter-spacing: 3px;
+            letter-spacing: 4px;
             text-transform: uppercase;
-            padding: 0.4rem 1.3rem;
-            border-radius: 6px;
-            margin-bottom: 1.25rem;
-            border: 1px solid rgba(91, 141, 239, 0.22);
-            box-shadow: 0 2px 10px rgba(91, 141, 239, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            padding: 0.3rem 1rem;
+            border: 1px solid rgba(0, 255, 200, 0.3);
+            border-radius: 0;
+            margin-bottom: 1rem;
+            font-family: 'SF Mono', monospace;
+            box-shadow: 0 0 8px rgba(0, 255, 200, 0.2);
         }
 
-        .js-panel .badge {
-            background: rgba(155, 109, 255, 0.08);
-            color: #7a4fd6;
-            border-color: rgba(155, 109, 255, 0.28);
-            box-shadow: 0 2px 10px rgba(155, 109, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        .react-panel .badge {
+            background: rgba(192, 132, 252, 0.1);
+            color: #d8b4fe;
+            border-color: rgba(192, 132, 252, 0.4);
+            box-shadow: 0 0 8px rgba(192, 132, 252, 0.2);
         }
 
         .badge::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #5b8def;
-            box-shadow: 0 0 8px #5b8def;
-            animation: pulse 2.4s ease-in-out infinite;
-        }
-
-        .js-panel .badge::before {
-            background: #9b6dff;
-            box-shadow: 0 0 8px #9b6dff;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(0.8); }
+            content: '◆';
+            margin-right: 8px;
+            font-size: 0.7rem;
+            opacity: 0.9;
         }
 
         h1 {
-            font-size: clamp(1.7rem, 5.5vw, 2.6rem);
-            font-weight: 800;
-            line-height: 1.15;
-            color: #1e293b;
-            letter-spacing: -0.03em;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: #f0f9ff;
             text-transform: uppercase;
+            font-family: 'Inter', sans-serif;
         }
 
         h1 span {
-            background: linear-gradient(120deg, #5b8def 0%, #9b6dff 50%, #ff7a9e 100%);
+            background: linear-gradient(135deg, #00ffc8, #7dd3fc);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            display: inline-block;
-            filter: drop-shadow(0 2px 8px rgba(91, 141, 239, 0.25));
+            filter: drop-shadow(0 0 12px rgba(0, 255, 200, 0.5));
         }
 
-        .js-panel h1 span {
-            background: linear-gradient(120deg, #9b6dff 0%, #c08cff 50%, #5b8def 100%);
+        .react-panel h1 span {
+            background: linear-gradient(135deg, #c084fc, #f472b6);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 8px rgba(155, 109, 255, 0.25));
+            filter: drop-shadow(0 0 12px rgba(192, 132, 252, 0.5));
         }
 
         .subhead {
-            font-size: 0.9rem;
-            color: #7b8aa8;
-            margin-top: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.5px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 0.6rem;
+            font-weight: 400;
+            letter-spacing: 1px;
             text-transform: uppercase;
-            padding-bottom: 1.5rem;
-            max-width: 520px;
-            margin-left: auto;
-            margin-right: auto;
-            border-bottom: 1px solid rgba(91, 141, 239, 0.12);
+            font-family: 'SF Mono', monospace;
+            opacity: 0.8;
         }
 
-        .js-panel .subhead {
-            border-bottom-color: rgba(155, 109, 255, 0.15);
-            color: #8a7ba8;
-        }
-
-        /* ===== DAY CARD — soft glowing chip ===== */
+        /* ==== DAY GRID — more compact, card style different ==== */
         .days-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 1.15rem;
-            margin: 0.75rem 0 0;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
         }
 
         .day-card {
-            background: linear-gradient(145deg, #ffffff 0%, #f8faff 100%);
-            border-radius: 1rem;
-            padding: 1.2rem 1rem 1rem;
-            border: 1px solid #e2e8f5;
-            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(15, 25, 35, 0.9);
+            border: 1px solid rgba(0, 255, 200, 0.15);
+            padding: 1.25rem 1rem 1rem;
+            transition: all 0.15s ease;
             display: flex;
             flex-direction: column;
             position: relative;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(80, 100, 160, 0.04), inset 0 1px 0 #ffffff;
+            clip-path: polygon(
+                0% 6px, 6px 0%, 
+                calc(100% - 6px) 0%, 100% 6px, 
+                100% calc(100% - 6px), calc(100% - 6px) 100%, 
+                6px 100%, 0% calc(100% - 6px)
+            );
+            box-shadow: inset 0 0 15px rgba(0, 255, 200, 0.02);
         }
 
-        /* soft left bar */
-        .day-card::before {
-            content: '';
-            position: absolute;
-            top: 12px;
-            left: 0;
-            width: 3px;
-            height: calc(100% - 24px);
-            background: linear-gradient(180deg, #5b8def, #9b6dff);
-            border-radius: 0 3px 3px 0;
-            opacity: 0.45;
-            transition: opacity 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .js-panel .day-card::before {
-            background: linear-gradient(180deg, #9b6dff, #c08cff);
+        .react-panel .day-card {
+            border-color: rgba(192, 132, 252, 0.15);
+            box-shadow: inset 0 0 15px rgba(192, 132, 252, 0.02);
         }
 
         .day-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(91, 141, 239, 0.4);
-            background: linear-gradient(145deg, #ffffff 0%, #f4f7ff 100%);
-            box-shadow:
-                0 16px 28px -12px rgba(60, 80, 150, 0.18),
-                0 0 20px -6px rgba(91, 141, 239, 0.18),
-                inset 0 1px 0 #ffffff;
+            border-color: #00ffc8;
+            background: rgba(20, 35, 50, 0.95);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px -8px #000, 0 0 12px rgba(0, 255, 200, 0.2);
         }
 
-        .js-panel .day-card:hover {
-            border-color: rgba(155, 109, 255, 0.45);
-            box-shadow:
-                0 16px 28px -12px rgba(90, 60, 150, 0.18),
-                0 0 20px -6px rgba(155, 109, 255, 0.18),
-                inset 0 1px 0 #ffffff;
+        .react-panel .day-card:hover {
+            border-color: #c084fc;
+            box-shadow: 0 8px 20px -8px #000, 0 0 12px rgba(192, 132, 252, 0.2);
         }
 
-        .day-card:hover::before {
+        /* left border accent — now a glowing dot */
+        .day-card::after {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 4px;
+            background: #00ffc8;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ffc8;
+            opacity: 0.6;
+        }
+
+        .react-panel .day-card::after {
+            background: #c084fc;
+            box-shadow: 0 0 10px #c084fc;
+        }
+
+        .day-card:hover::after {
             opacity: 1;
-            box-shadow: 0 0 10px currentColor;
+            width: 6px;
+            height: 6px;
         }
 
-        /* day title */
+        /* day title row */
         .day-title-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 0.85rem;
-            padding-bottom: 0.6rem;
-            border-bottom: 1px dashed rgba(91, 141, 239, 0.15);
+            margin-bottom: 0.9rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed rgba(0, 255, 200, 0.2);
         }
 
-        .js-panel .day-title-row {
-            border-bottom-color: rgba(155, 109, 255, 0.18);
+        .react-panel .day-title-row {
+            border-bottom-color: rgba(192, 132, 252, 0.25);
         }
 
         .day-title {
-            font-weight: 700;
-            font-size: 1rem;
-            color: #273449;
-            letter-spacing: 0.3px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            letter-spacing: 0.5px;
             display: flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.3rem;
             text-transform: uppercase;
+            font-family: 'SF Mono', monospace;
         }
 
-        .day-title .day-emoji {
-            font-size: 1.05rem;
-            filter: drop-shadow(0 2px 4px rgba(91, 141, 239, 0.3));
+        .day-emoji {
+            font-size: 1rem;
+            filter: drop-shadow(0 0 6px #00ffc8);
         }
 
-        .js-panel .day-title .day-emoji {
-            filter: drop-shadow(0 2px 4px rgba(155, 109, 255, 0.35));
+        .react-panel .day-emoji {
+            filter: drop-shadow(0 0 6px #c084fc);
         }
 
         .task-count {
-            background: rgba(91, 141, 239, 0.08);
-            padding: 0.15rem 0.7rem;
-            border-radius: 6px;
-            font-size: 0.6rem;
+            background: rgba(0, 255, 200, 0.1);
+            padding: 0.15rem 0.6rem;
+            font-size: 0.55rem;
             font-weight: 700;
             letter-spacing: 0.5px;
-            color: #3d6bd6;
-            border: 1px solid rgba(91, 141, 239, 0.18);
-            white-space: nowrap;
+            color: #00ffc8;
+            border: 1px solid rgba(0, 255, 200, 0.3);
             text-transform: uppercase;
+            font-family: 'SF Mono', monospace;
+            border-radius: 0;
         }
 
-        .js-panel .task-count {
-            background: rgba(155, 109, 255, 0.08);
-            color: #7a4fd6;
-            border-color: rgba(155, 109, 255, 0.22);
+        .react-panel .task-count {
+            background: rgba(192, 132, 252, 0.1);
+            color: #d8b4fe;
+            border-color: rgba(192, 132, 252, 0.35);
         }
 
         /* file links */
@@ -364,283 +363,155 @@
         }
 
         .file-link {
-            background: rgba(91, 141, 239, 0.05);
-            border: 1px solid rgba(91, 141, 239, 0.2);
-            border-radius: 6px;
-            padding: 0.35rem 0.85rem;
-            font-size: 0.7rem;
+            background: transparent;
+            border: 1px solid rgba(0, 255, 200, 0.25);
+            padding: 0.3rem 0.7rem;
+            font-size: 0.65rem;
             font-weight: 600;
-            color: #3a63c4;
+            color: #a5f3fc;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 0.35rem;
-            transition: all 0.18s ease;
+            gap: 0.3rem;
+            transition: all 0.12s;
             white-space: nowrap;
             letter-spacing: 0.3px;
+            font-family: 'SF Mono', monospace;
+            border-radius: 0;
+            clip-path: polygon(0% 3px, 3px 0%, 100% 0%, 100% calc(100% - 3px), calc(100% - 3px) 100%, 0% 100%);
         }
 
         .file-link::before {
-            content: '▹';
-            font-size: 0.65rem;
-            color: #5b8def;
-            opacity: 0.85;
-        }
-
-        .js-panel .file-link {
-            background: rgba(155, 109, 255, 0.05);
-            border-color: rgba(155, 109, 255, 0.22);
-            color: #6a45c4;
-        }
-
-        .js-panel .file-link::before {
-            color: #9b6dff;
-        }
-
-        .file-link:hover {
-            background: rgba(91, 141, 239, 0.14);
-            border-color: #5b8def;
-            color: #1e3a8a;
-            box-shadow: 0 4px 12px -2px rgba(91, 141, 239, 0.35);
-            transform: translateX(3px);
-        }
-
-        .js-panel .file-link:hover {
-            background: rgba(155, 109, 255, 0.14);
-            border-color: #9b6dff;
-            box-shadow: 0 4px 12px -2px rgba(155, 109, 255, 0.35);
-        }
-
-        /* ===== REACT PANEL — warm pink identity ===== */
-        .react-panel {
-            border-color: rgba(255, 122, 158, 0.25);
-            background: rgba(255, 252, 253, 0.9);
-        }
-
-        .react-panel::before,
-        .react-panel::after {
-            border-color: #ff7a9e;
-        }
-
-        .react-panel:hover {
-            border-color: rgba(255, 122, 158, 0.5);
-            box-shadow:
-                0 0 0 1px rgba(255, 255, 255, 0.7),
-                0 26px 50px -18px rgba(150, 70, 100, 0.18),
-                0 0 30px -6px rgba(255, 122, 158, 0.15),
-                inset 0 1px 0 rgba(255, 255, 255, 0.95);
-        }
-
-        .react-panel .badge {
-            background: rgba(255, 122, 158, 0.08);
-            color: #d64a75;
-            border-color: rgba(255, 122, 158, 0.28);
-            box-shadow: 0 2px 10px rgba(255, 122, 158, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-        }
-
-        .react-panel .badge::before {
-            background: #ff7a9e;
-            box-shadow: 0 0 8px #ff7a9e;
-        }
-
-        .react-panel h1 span {
-            background: linear-gradient(120deg, #ff7a9e 0%, #ff9a5f 50%, #5b8def 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 8px rgba(255, 122, 158, 0.25));
-        }
-
-        .react-panel .subhead {
-            border-bottom-color: rgba(255, 122, 158, 0.15);
-            color: #a87a8a;
-        }
-
-        .react-panel .day-card {
-            background: linear-gradient(145deg, #ffffff 0%, #fff8fa 100%);
-            border-color: #f5e2e8;
-        }
-
-        .react-panel .day-card::before {
-            background: linear-gradient(180deg, #ff7a9e, #ff9a5f);
-        }
-
-        .react-panel .day-card:hover {
-            border-color: rgba(255, 122, 158, 0.45);
-            background: linear-gradient(145deg, #ffffff 0%, #fff4f7 100%);
-            box-shadow:
-                0 16px 28px -12px rgba(150, 70, 100, 0.18),
-                0 0 20px -6px rgba(255, 122, 158, 0.18),
-                inset 0 1px 0 #ffffff;
-        }
-
-        .react-panel .day-title-row {
-            border-bottom-color: rgba(255, 122, 158, 0.18);
-        }
-
-        .react-panel .day-title .day-emoji {
-            filter: drop-shadow(0 2px 4px rgba(255, 122, 158, 0.35));
-        }
-
-        .react-panel .task-count {
-            background: rgba(255, 122, 158, 0.08);
-            color: #d64a75;
-            border-color: rgba(255, 122, 158, 0.2);
+            content: '↳';
+            font-size: 0.7rem;
+            color: #00ffc8;
+            opacity: 0.8;
         }
 
         .react-panel .file-link {
-            background: rgba(255, 122, 158, 0.05);
-            border-color: rgba(255, 122, 158, 0.22);
-            color: #c44a70;
+            border-color: rgba(192, 132, 252, 0.3);
+            color: #e9d5ff;
         }
 
         .react-panel .file-link::before {
-            color: #ff9a5f;
+            color: #c084fc;
+        }
+
+        .file-link:hover {
+            background: rgba(0, 255, 200, 0.1);
+            border-color: #00ffc8;
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(0, 255, 200, 0.4);
+            transform: translateX(2px);
         }
 
         .react-panel .file-link:hover {
-            background: rgba(255, 122, 158, 0.14);
-            border-color: #ff7a9e;
-            color: #8a2a4a;
-            box-shadow: 0 4px 12px -2px rgba(255, 122, 158, 0.35);
+            background: rgba(192, 132, 252, 0.1);
+            border-color: #c084fc;
+            box-shadow: 0 0 12px rgba(192, 132, 252, 0.4);
         }
 
-        /* footer / meta */
+        /* footer meta */
         .meta-footer {
-            margin-top: 2.25rem;
+            margin-top: 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 0.75rem;
-            border-top: 1px solid rgba(91, 141, 239, 0.12);
-            padding-top: 1.5rem;
-            font-size: 0.8rem;
-            color: #8a99b5;
-            letter-spacing: 0.5px;
-        }
-
-        .js-panel .meta-footer {
-            border-top-color: rgba(155, 109, 255, 0.12);
+            gap: 0.8rem;
+            border-top: 1px solid rgba(0, 255, 200, 0.15);
+            padding-top: 1.2rem;
+            font-size: 0.7rem;
+            color: #6b7a8f;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'SF Mono', monospace;
         }
 
         .react-panel .meta-footer {
-            border-top-color: rgba(255, 122, 158, 0.12);
+            border-top-color: rgba(192, 132, 252, 0.2);
         }
 
         .badge-small {
-            background: rgba(91, 141, 239, 0.06);
-            padding: 0.3rem 0.9rem;
-            border-radius: 6px;
+            background: transparent;
+            padding: 0.2rem 0.8rem;
+            border: 1px solid rgba(0, 255, 200, 0.3);
             font-weight: 600;
-            color: #3d6bd6;
-            font-size: 0.68rem;
-            border: 1px solid rgba(91, 141, 239, 0.18);
+            color: #00ffc8;
+            font-size: 0.6rem;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .js-panel .badge-small {
-            background: rgba(155, 109, 255, 0.07);
-            color: #7a4fd6;
-            border-color: rgba(155, 109, 255, 0.2);
         }
 
         .react-panel .badge-small {
-            background: rgba(255, 122, 158, 0.07);
-            color: #d64a75;
-            border-color: rgba(255, 122, 158, 0.2);
+            border-color: rgba(192, 132, 252, 0.4);
+            color: #d8b4fe;
         }
 
         .note {
             display: flex;
             align-items: center;
-            gap: 0.4rem;
-            font-weight: 500;
+            gap: 0.3rem;
+            font-weight: 400;
             text-transform: uppercase;
-            font-size: 0.65rem;
-            letter-spacing: 1px;
+            font-size: 0.6rem;
+            letter-spacing: 1.5px;
+            color: #7f8c9f;
         }
 
         .note::before {
-            content: '▸';
+            content: '▹';
             font-size: 0.8rem;
-            color: #5b8def;
-        }
-
-        .js-panel .note::before {
-            color: #9b6dff;
+            color: #00ffc8;
         }
 
         .react-panel .note::before {
-            color: #ff7a9e;
+            color: #c084fc;
         }
 
-        /* ----------------------------------------------
-           RESPONSIVE
-        ---------------------------------------------- */
-        @media (max-width: 700px) {
+        /* ---- responsive adjustments ---- */
+        @media (max-width: 800px) {
             body { padding: 1.5rem 1rem 3rem; }
-            .page-wrap { gap: 2rem; }
-            .panel { padding: 2rem 1.35rem; border-radius: 1.5rem; }
-            .days-grid { grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-            .day-card { padding: 1rem 0.85rem 0.85rem; border-radius: 0.9rem; }
-            .day-title { font-size: 0.9rem; }
-            .file-link { font-size: 0.65rem; padding: 0.3rem 0.7rem; }
-            .panel::before, .panel::after { width: 20px; height: 20px; }
+            .panel { padding: 1.8rem 1.2rem; }
+            .days-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+            .day-card { padding: 1rem 0.8rem; }
+            .file-link { font-size: 0.6rem; padding: 0.25rem 0.6rem; }
         }
 
-        @media (max-width: 520px) {
-            body { padding: 1.25rem 0.75rem 2.5rem; }
-            .page-wrap { gap: 1.75rem; }
-            .panel { padding: 1.75rem 1.1rem; border-radius: 1.35rem; }
-            .header { margin-bottom: 1.75rem; }
-            .badge { font-size: 0.6rem; padding: 0.3rem 1rem; letter-spacing: 2px; }
+        @media (max-width: 500px) {
+            body { padding: 1rem 0.7rem 2rem; }
+            .panel { padding: 1.5rem 0.9rem; clip-path: polygon(0% 8px, 8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px)); }
             h1 { font-size: 1.5rem; }
-            .subhead { font-size: 0.8rem; padding-bottom: 1.1rem; }
-            .days-grid { grid-template-columns: 1fr; gap: 0.85rem; }
-            .day-card { padding: 1rem 0.85rem 0.85rem; border-radius: 0.9rem; }
-            .day-title { font-size: 0.9rem; }
-            .file-link { font-size: 0.65rem; padding: 0.3rem 0.7rem; }
-            .meta-footer { flex-direction: column; align-items: flex-start; gap: 0.7rem; margin-top: 1.75rem; padding-top: 1.25rem; font-size: 0.72rem; }
+            .header { padding-left: 0.7rem; }
+            .days-grid { grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+            .day-title { font-size: 0.75rem; }
+            .file-link { font-size: 0.55rem; }
+            .meta-footer { flex-direction: column; align-items: flex-start; }
         }
 
-        @media (max-width: 350px) {
-            .file-links { flex-direction: column; align-items: flex-start; }
-            .file-link { width: 100%; justify-content: flex-start; }
-        }
-
-        @media (min-width: 1200px) {
-            .panel { padding: 3.25rem 2.75rem; }
-            .days-grid { gap: 1.4rem; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
-            .day-card { padding: 1.4rem 1.15rem 1.15rem; }
-            .file-link { font-size: 0.75rem; padding: 0.4rem 1rem; }
+        @media (max-width: 380px) {
+            .days-grid { grid-template-columns: 1fr; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .day-card, .file-link, body::before { transition: none; animation: none; }
+            .day-card, .file-link { transition: none; }
             .day-card:hover, .file-link:hover { transform: none; }
         }
     </style>
 </head>
-
 <body>
     <div class="page-wrap">
 
         <!-- ============================================================
-             PANEL 1 : JAVASCRIPT  (Core JS & Advanced JS)
+             PANEL 1 : JAVASCRIPT — dark circuit identity
         ============================================================= -->
-        <div class="panel js-panel">
-            <!-- header -->
+        <div class="panel">
             <div class="header">
                 <div class="badge">MERN · backend</div>
-                <h1>
-                    <span>Core JS &amp; Advanced JS</span>
-                </h1>
-                <div class="subhead">Day-wise tasks & practice files · grouped by day</div>
+                <h1><span>Core JS &amp; Advanced JS</span></h1>
+                <div class="subhead">day-wise tasks · practice files · circuit board</div>
             </div>
 
-            <!-- grid of JS day cards -->
             <div class="days-grid">
                 <!-- DAY 1 -->
                 <div class="day-card">
@@ -652,7 +523,6 @@
                         <a href="JS/Day1/task.html" target="_blank" class="file-link">task.html</a>
                     </div>
                 </div>
-
                 <!-- DAY 2 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -663,7 +533,6 @@
                         <a href="JS/Day2/task.html" target="_blank" class="file-link">task.html</a>
                     </div>
                 </div>
-
                 <!-- DAY 3 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -675,7 +544,6 @@
                         <a href="JS/Day3/15.html" target="_blank" class="file-link">15.html</a>
                     </div>
                 </div>
-
                 <!-- DAY 5 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -686,7 +554,6 @@
                         <a href="JS/Day5/index.html" target="_blank" class="file-link">index.html</a>
                     </div>
                 </div>
-
                 <!-- DAY 7 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -700,31 +567,22 @@
                 </div>
             </div>
 
-            <!-- meta footer -->
             <div class="meta-footer">
-                <span class="badge-small">JavaScript · light mode</span>
-                <span class="note">Core JS · Advanced JS · practice files</span>
+                <span class="badge-small">JavaScript · circuit dark</span>
+                <span class="note">Core JS · Advanced JS · practice</span>
             </div>
         </div>
-        <!-- ============================================================
-             END PANEL 1
-        ============================================================= -->
-
 
         <!-- ============================================================
-             PANEL 2 : REACT  (completely separate dashboard below JS)
+             PANEL 2 : REACT — purple neon circuit
         ============================================================= -->
         <div class="panel react-panel">
-            <!-- header -->
             <div class="header">
                 <div class="badge">MERN · frontend</div>
-                <h1>
-                    <span>React</span>
-                </h1>
-                <div class="subhead">Components · styling · React practice files</div>
+                <h1><span>React</span></h1>
+                <div class="subhead">components · hooks · practice files · neon</div>
             </div>
 
-            <!-- grid of React cards -->
             <div class="days-grid">
                 <!-- Day1 -->
                 <div class="day-card">
@@ -736,7 +594,6 @@
                         <a href="React/Day1/JS-MERN.pdf" target="_blank" class="file-link">Task 1</a>
                     </div>
                 </div>
-
                 <!-- Day2 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -747,7 +604,6 @@
                         <a href="React/Day2/" target="_blank" class="file-link">Task</a>
                     </div>
                 </div>
-
                 <!-- Day4 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -758,7 +614,6 @@
                         <a href="React/Day4/studentportal/" target="_blank" class="file-link">Task</a>
                     </div>
                 </div>
-
                 <!-- Day5 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -769,7 +624,6 @@
                         <a href="React/Day5/Day5Task.pdf" target="_blank" class="file-link">Task</a>
                     </div>
                 </div>
-
                 <!-- Day6 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -781,7 +635,6 @@
                         <a href="React/Day6/studentcard/student/" target="_blank" class="file-link">Task 2</a>
                     </div>
                 </div>
-
                 <!-- Day7 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -793,7 +646,6 @@
                         <a href="React/Day7/hooks/hooksprocess/" target="_blank" class="file-link">Task 2</a>
                     </div>
                 </div>
-
                 <!-- Day8 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -804,7 +656,6 @@
                         <a href="React/Day8/day8task/" target="_blank" class="file-link">Task 1</a>
                     </div>
                 </div>
-
                 <!-- Day9 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -815,7 +666,6 @@
                         <a href="React/Day9/day9task/" target="_blank" class="file-link">Task 1</a>
                     </div>
                 </div>
-
                 <!-- Day10 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -826,7 +676,6 @@
                         <a href="React/Day10/day10task/" target="_blank" class="file-link">Task 1</a>
                     </div>
                 </div>
-
                 <!-- Day11 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -837,7 +686,6 @@
                         <a href="React/Day11/todolist/" target="_blank" class="file-link">Task 1</a>
                     </div>
                 </div>
-
                 <!-- Day12 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -848,7 +696,6 @@
                         <a href="React/Day12/day12task/" target="_blank" class="file-link">Task 1</a>
                     </div>
                 </div>
-
                 <!-- Day13 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -859,7 +706,6 @@
                         <a href="React/Day13 localStorage/localstorage/" target="_blank" class="file-link">Task 1</a>
                     </div>
                 </div>
-
                 <!-- Day14 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -870,7 +716,6 @@
                         <a href="React/Day14 Fetch_API/fetchprocess/" target="_blank" class="file-link">Task 1</a>
                     </div>
                 </div>
-
                 <!-- Day15 -->
                 <div class="day-card">
                     <div class="day-title-row">
@@ -881,7 +726,7 @@
                         <a href="React/Day15 Search/" target="_blank" class="file-link">Task 1</a>
                     </div>
                 </div>
-
+                <!-- Day16 -->
                 <div class="day-card">
                     <div class="day-title-row">
                         <div class="day-title"><span class="day-emoji">⚛️</span> Day16</div>
@@ -891,7 +736,7 @@
                         <a href="React/Day16/day16task/" target="_blank" class="file-link">Task 1</a>
                     </div>
                 </div>
-
+                <!-- Day17 -->
                 <div class="day-card">
                     <div class="day-title-row">
                         <div class="day-title"><span class="day-emoji">⚛️</span> Day17</div>
@@ -901,7 +746,7 @@
                         <a href="React/Day17Login/loginprocess/" target="_blank" class="file-link">Task 1</a>
                     </div>
                 </div>
-
+                <!-- Day18 -->
                 <div class="day-card">
                     <div class="day-title-row">
                         <div class="day-title"><span class="day-emoji">⚛️</span> Day18</div>
@@ -911,21 +756,77 @@
                         <a href="React/Day18/userefprocess/" target="_blank" class="file-link">Task 1</a>
                     </div>
                 </div>
-
-
+                <!-- Day19 -->
+                <div class="day-card">
+                    <div class="day-title-row">
+                        <div class="day-title"><span class="day-emoji">⚛️</span> Day19</div>
+                        <span class="task-count">1 file</span>
+                    </div>
+                    <div class="file-links">
+                        <a href="React/Day19/" target="_blank" class="file-link">Task 1</a>
+                    </div>
+                </div>
+                <!-- Day20 -->
+                <div class="day-card">
+                    <div class="day-title-row">
+                        <div class="day-title"><span class="day-emoji">⚛️</span> Day20</div>
+                        <span class="task-count">2 files</span>
+                    </div>
+                    <div class="file-links">
+                        <a href="React/Day20/day20task/" target="_blank" class="file-link">Task 1</a>
+                        <a href="React/Day20/studentsystem/" target="_blank" class="file-link">Task 2</a>
+                    </div>
+                </div>
+                <!-- Day21 -->
+                <div class="day-card">
+                    <div class="day-title-row">
+                        <div class="day-title"><span class="day-emoji">⚛️</span> Day21</div>
+                        <span class="task-count">1 file</span>
+                    </div>
+                    <div class="file-links">
+                        <a href="React/Day21/day21task/" target="_blank" class="file-link">Task 1</a>
+                    </div>
+                </div>
+                <!-- Day22 -->
+                <div class="day-card">
+                    <div class="day-title-row">
+                        <div class="day-title"><span class="day-emoji">⚛️</span> Day22</div>
+                        <span class="task-count">2 files</span>
+                    </div>
+                    <div class="file-links">
+                        <a href="React/Day22/day22task/" target="_blank" class="file-link">Task 1</a>
+                        <a href="React/Day22/fetchwithkey/" target="_blank" class="file-link">Task 2</a>
+                    </div>
+                </div>
+                <!-- Day23 -->
+                <div class="day-card">
+                    <div class="day-title-row">
+                        <div class="day-title"><span class="day-emoji">⚛️</span> Day23</div>
+                        <span class="task-count">1 file</span>
+                    </div>
+                    <div class="file-links">
+                        <a href="React/Day23/usememo/" target="_blank" class="file-link">Task 1</a>
+                    </div>
+                </div>
+                <!-- Day24 -->
+                <div class="day-card">
+                    <div class="day-title-row">
+                        <div class="day-title"><span class="day-emoji">⚛️</span> Day24</div>
+                        <span class="task-count">2 files</span>
+                    </div>
+                    <div class="file-links">
+                        <a href="React/Day24/countercallback/" target="_blank" class="file-link">Task 1</a>
+                        <a href="React/Day24/usecallback/" target="_blank" class="file-link">Task 2</a>
+                    </div>
+                </div>
             </div>
 
-            <!-- meta footer -->
             <div class="meta-footer">
-                <span class="badge-small">React · light mode</span>
-                <span class="note">React · components · practice files</span>
+                <span class="badge-small">React · circuit dark</span>
+                <span class="note">components · hooks · practice files</span>
             </div>
         </div>
-        <!-- ============================================================
-             END PANEL 2
-        ============================================================= -->
 
     </div>
 </body>
-
 </html>

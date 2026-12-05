@@ -59,13 +59,13 @@ const Timer = () => {
 
 
         <button onClick={handleStart} 
-        className='px-5 font-bold py-1 rounded-xl bg-black text-white'>START</button>
+        className='px-5 font-bold py-1 rounded-xl bg-black hover:bg-gray-900 text-white'>START</button>
 
         <button onClick={handleStop} 
-        className='px-5 font-bold py-1 rounded-xl bg-black text-white'>STOP</button>
+        className='px-5 font-bold py-1 rounded-xl bg-black hover:bg-gray-900 text-white'>STOP</button>
 
         <button onClick={handleReset} 
-        className='px-5 font-bold py-1 rounded-xl bg-black text-white'>RESET</button>
+        className='px-5 font-bold py-1 rounded-xl bg-black hover:bg-gray-900 text-white'>RESET</button>
     </div>
 
     </>
