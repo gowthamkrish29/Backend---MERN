@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 const Students = () => {
 
@@ -25,12 +25,59 @@ const Students = () => {
   }
 
 
+  const handleEdit = (element , id) =>{
+
+    setStudentData(element)
+
+    setEditData(id)
+
+  }
+
+  const handleDelete = (did)=>{
+
+    const updatedData = newdata.filter((e,i)=>i !==did)
+
+    setNewData(updatedData)
+
+    setStudentData({ stuname: "", stuemail: "", stuage: "", stucourse: "" })
+
+  }
+
+  const handleUpdate =(e)=>{
+
+    e.preventDefault()
+
+    const updatedData = newdata.map((e,i)=> i === editData ? studentData : e )
+
+    setNewData(updatedData)
+
+    setStudentData({ stuname: "", stuemail: "", stuage: "", stucourse: "" })
+
+    setEditData(null)
+
+  }
+
+  const handleCancel = (e)=>{
+
+    e.preventDefault()
+
+    setStudentData({ stuname: "", stuemail: "", stuage: "", stucourse: "" })
+
+    setEditData(null)
+    
+  }
+
+
+  useEffect(()=>{
+    
+  })
+
 
   return (
     <>
 
-      <div className='bg-amber-400 h-20 text-center'>
-        <h1 className='font-extrabold tracking-wider pt-5 text-2xl'>Student Management Application</h1>
+      <div className='text-center text-indigo-800'>
+        <h1 className='font-semibold tracking-wider pt-5 text-2xl'>Student Management Application</h1>
       </div>
 
       <form className='flex justify-center gap-3 flex-wrap mt-5 font-bold'
@@ -65,7 +112,17 @@ const Students = () => {
             onChange={handleChange}
             className='border rounded-sm ' />
 
-          <button type='submit' className='bg-green-950 rounded-md text-white px-3 py-1 font-semibold hover:text-amber-400'>Add</button>
+        
+
+          {editData === "" ? (
+              <button type='submit' className='bg-green-950 rounded-md text-white px-3 py-1 font-semibold hover:text-amber-400'
+          >Add</button>
+          ) : (<>
+          <button type='button' className='bg-green-950 rounded-md text-white px-3 py-1 font-semibold hover:text-amber-400'
+          onClick={handleUpdate}>Update</button>
+            
+            <button type='button' className='bg-green-950 rounded-md text-white px-3 py-1 font-semibold hover:text-amber-400'
+          onClick={handleCancel}>Cancel</button></>)}
 
         </div>
       </form>
@@ -79,24 +136,34 @@ const Students = () => {
             <th className='border p-3'>AGE</th>
             <th className='border p-3'>EMAIL</th>
             <th className='border p-3'>COURSE</th>
-            <th className=' p-3'>ACTION</th>
+            <th className=' border p-3'>ACTION</th>
           </tr>
         </thead>
 
-        <tbody>
-          {newdata.map((e, i) => (
+        <tbody className='font-bold'>
+        {newdata.length > 0 ? (
+          newdata.map((e, i) => (
             <tr key={i}>
-              <td>{i + 1}</td>
+              <td className='border'>{i + 1}</td>
               <td className='border p-3'>{e.stuname}</td>
               <td className='border p-3'>{e.stuage}</td>
               <td className='border p-3'>{e.stuemail}</td>
               <td className='border p-3'>{e.stucourse}</td>
               <td className='border p-3'>
-               <button className='bg-blue-500 hover:text-black font-semibold text-white px-4 py-2 rounded'>Edit</button>
-              <button className='bg-red-500 text-white hover:text-black font-semibold px-4 py-2 rounded ml-3'>Delete</button>
+               <button className='bg-blue-500 hover:text-black font-semibold text-white px-4 py-2 rounded'
+               onClick={()=>{handleEdit(e,i)}}>Edit</button>
+
+
+
+              <button className='bg-red-500 text-white hover:text-black font-semibold px-4 py-2 rounded ml-3'
+              onClick={()=>{handleDelete(i)}}>Delete</button>
               </td>
             </tr>
-          ))}
+          ))
+        ) : (
+          <>
+           <h1 className='m-5 font-bold text-center text-red-500'>NO DATA FOUND!!!</h1></>
+        )}
         </tbody>
 
       </table>

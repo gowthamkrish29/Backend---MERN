@@ -133,15 +133,13 @@ const App = () => {
             onChange={handleChange}
             className="w-50 m-10 border-2 font-bold text-center" />
 
-          
-            {edit == null ? (<button className="text-blue-500  hover:text-blue-900 font-extrabold rounded-xl"
-              onClick={handleAdd}>ADD DETAILS</button>) : (<> <button className="text-orange-500  hover:text-orange-800 font-extrabold rounded-xl mx-10"
-                onClick={handleUpdate}>UPDATE DETAILS</button>
 
-                <button className="text-emerald-400 hover:text-emerald-800 font-extrabold rounded-xl"
-                  onClick={handleCancel}>CANCEL</button> </>)}
-         
+          {edit == null ? (<button className="text-blue-500  hover:text-blue-900 font-extrabold rounded-xl"
+            onClick={handleAdd} type="button">ADD DETAILS</button>) : (<> <button className="text-orange-500  hover:text-orange-800 font-extrabold rounded-xl mx-10"
+              onClick={handleUpdate} type="button">UPDATE DETAILS</button>
 
+              <button className="text-emerald-400 hover:text-emerald-800 font-extrabold rounded-xl"
+                onClick={handleCancel} type="button">CANCEL</button> </>)}
 
 
         </div>
@@ -158,11 +156,7 @@ const App = () => {
           ))}
         </div>
 
-
       </form>
-
-
-
 
     </>
   )
