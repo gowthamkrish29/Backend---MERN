@@ -1,15 +1,6 @@
 import mongoose from "mongoose";
 
-export 
-
-
-
-
-
-
-
-
-   const proSchema = new mongoose.Schema({
+export const proSchema = new mongoose.Schema({
     productname:String,
     productprice : Number,
     productcategory : String,

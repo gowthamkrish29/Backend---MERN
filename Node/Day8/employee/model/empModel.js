@@ -1,6 +1,6 @@
-import mongoose, { Mongoose } from "mongoose";
+import mongoose from "mongoose";
 
-export const empSchema = new Mongoose.Schema({
+const empSchema = new mongoose.Schema({
     employeeName:String,
     employeeDepartment : String,
     employeeSalary : Number,
@@ -9,6 +9,6 @@ export const empSchema = new Mongoose.Schema({
 } , {timestamps:true})
 
 
-const empModel = mongoose.model("emplyoees" , "empSchema")
+const empModel = mongoose.model("emplyoees" , empSchema)
 
-export default empSchema
+export default empModel
