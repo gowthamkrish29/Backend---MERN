@@ -101,7 +101,7 @@ export const deleteData = async (req, res) => {
 
     try {
 
-        const {usderid} = req.params
+        const {userid} = req.params
         const deleteNewData = await crudModel.findByIdAndDelete(userid)
         res.status(200).json({messgage:"Successfully Deleted"})
 
