@@ -110,6 +110,7 @@ const App = () => {
   return (
     <>
 
+      <h1 className='text-2xl text-center text-red-500 '>CRUD Process</h1>
 
       <form onSubmit={handleClick}>
 
@@ -153,9 +154,6 @@ const App = () => {
             <td><button onClick={() => handleEdit(e)}>Edit</button> <button onClick={() => handleDelete(e._id)}>Delete</button></td>
           </tr>
         ))}
-        <tbody>
-
-        </tbody>
       </table>
 
 
